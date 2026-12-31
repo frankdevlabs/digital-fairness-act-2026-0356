@@ -39,6 +39,7 @@ The repo deliberately separates three layers so that links stay stable over time
 - **[`docs/member-state-positions.md`](docs/member-state-positions.md)** — what individual Council delegations are saying.
 - **[`docs/fault-lines.md`](docs/fault-lines.md)** — the contested issues.
 - **[`docs/stakeholders.md`](docs/stakeholders.md)** — NGO / industry / academic positions.
+- **Dutch memo** (private; needs access) — [Memo Digital Fairness Act: stand van zaken 31 december 2026](https://claude.ai/artifact/Q2KM5A3hrXkqrBsxksuzy6).
 - **[`docs/provisions/`](docs/provisions/)** — one file per tracked provision.
 - **[`docs/instruments/`](docs/instruments/)** — the repealed directive and the acts this file works with.
 - **[`sources/README.md`](sources/README.md)** — the document register.

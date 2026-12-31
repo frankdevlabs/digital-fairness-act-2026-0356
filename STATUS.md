@@ -7,7 +7,7 @@
 | **Legal bases** | Article 114 TFEU |
 | **OLP stage** | **First reading, at the start.** A Council working party had the proposal on its agenda; Parliament is in the preparatory phase. |
 | **Latest text** | The Commission proposal. No compromise text and no draft report exist. |
-| **As of** | **31 December 2026** (= date of the last source check; the daily tracker is not running yet) |
+| **As of** | **31 December 2026** (= `data/tracker-state.yaml` `last_run`) |
 
 > Living snapshot — **not legal advice** ([`DISCLAIMER.md`](DISCLAIMER.md)). Procedure is sourced from [`sources/`](sources/) +
 > [`TIMELINE.md`](TIMELINE.md); content from [`extracts/`](extracts/). Extracts are working transcriptions — verify before relying
