@@ -1,0 +1,256 @@
+# ============================================================================
+# tracker.yaml — the SINGLE source of truth for this tracker's file identity.
+#
+# This is the one place that says *which* EU file this repo follows. Everything
+# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from here.
+#
+# This tracker follows file 2026/0356 (COD) — the Digital Fairness Act (DFA).
+# Once a daily routine exists, its prompt mirrors the watchlist below: change
+# both together.
+# ============================================================================
+
+# --- Identity ---------------------------------------------------------------
+file_id: "2026/0356 (COD)"                # interinstitutional file number + procedure type
+short_name: "Digital Fairness Act"
+strand: "horizontal EU consumer law — unfair commercial practices, dark patterns, influencer marketing, personalised advertising and pricing, virtual currencies and loot boxes, addictive design, subscriptions and online termination, automated contracting, enforcement and penalties"
+
+proposal:
+  id: "COM(2026) 1100"                    # Commission proposal id (without "final")
+  date: "2026-11-11"                      # ISO
+  swd: "SWD(2026) 1101"                   # impact assessment (summary = SWD(2026) 1102; subsidiarity grid = SWD(2026) 1100)
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1100"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0356(COD)"
+
+# Files that are easy to confuse with this one and must NOT be tracked here.
+# Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
+keep_apart:
+  - file_id: "2026/0357 (COD)"
+    note: "Simplification directive, COM(2026) 1110 — same package and same day; amends the Consumer Rights Directive and the ePrivacy Directive"
+  - file_id: "2026/0358 (COD)"
+    note: "New CPC Regulation, COM(2026) 1120 — same package and same day; gives the Commission the enforcement powers this file refers to"
+  - file_id: "2026/0286 (COD)"
+    note: "EU KIDS Act, COM(2026) 681, 17 September 2026 — protection of minors online; this file contains exceptions for it"
+  - file_id: "2025/0360 (COD)"
+    note: "Digital omnibus on data and cyber — amends the GDPR and ePrivacy rules; tracked in its own sibling repo"
+  - file_id: "Regulation (EU) 2022/2065"
+    note: "Digital Services Act — adopted law; tracked in its own sibling repo"
+
+legal_bases: ["Article 114 TFEU"]         # per the citations of COM(2026) 1100
+
+# Existing laws this file repeals (Art 38). It amends no other act.
+instruments:
+  - { name: "Unfair Commercial Practices Directive (repealed)", celex: "2005/29/EC" }
+
+# The per-version operative-text file set under extracts/. EACH compromise
+# version gets one file per slice, named ST-<nnnn>-<yyyy>_<slice>.md, so
+# `git diff` between versions lines up.
+# Follows COM(2026) 1100's own Chapter structure (40 articles, 5 chapters, 2 annexes).
+extract_slices:
+  - general-provisions-art1-4                                 # Chapter I — subject matter, scope, definitions, other acts
+  - unfair-commercial-practices-art5-9                        # Chapter II — general ban, misleading and aggressive practices
+  - dark-patterns-influencers-art10-11                        # Chapter III — dark patterns, influencer marketing
+  - personalisation-art12-13                                  # Chapter III — personalised advertising and pricing
+  - games-addictive-design-art14-17                           # Chapter III — virtual currencies, loot boxes, pay-to-win, addictive design
+  - pricing-art18-19                                          # Chapter III — event tickets, virtual queue
+  - contracts-art20-27                                        # Chapter III — trials, extension, termination, withdrawal, customer service, automated systems
+  - unsolicited-communications-anti-circumvention-art28-29    # Chapter III — direct marketing, anti-circumvention
+  - enforcement-remedies-art30-34                             # Chapter IV — enforcement, codes of conduct, remedies, evidence
+  - penalties-recourse-art35-36                               # Chapter IV — penalties, right of recourse
+  - final-provisions-art37-40                                 # Chapter V — delegated acts, repeal, review, application
+  - annex-1-unfair-practices                                  # Annex I — 62 practices that are always unfair
+  - annex-2-correlation-table                                 # Annex II — correlation table with Directive 2005/29/EC
+  - recitals                                                  # preamble and all 125 recitals
+  - explanatory-memorandum                                    # explanatory memorandum (Commission only)
+
+# OLP actor skeleton for STATUS.md "Where each institution stands".
+co_legislators:
+  council:
+    config: "Competitiveness (per the Dutch government assessment); Working Party on Consumer Protection and Information"
+  parliament:
+    committees_responsible: []             # OEIL 31 Dec 2026: "Preparatory phase in Parliament", referral not decided
+    committees_opinion: []
+
+# Advisory bodies that must be / have been consulted (drives the STATUS advisory table).
+advisory_bodies: ["EESC", "EDPS"]
+
+# ============================================================================
+# Watchlist — the sources the daily tracker monitors. Consumed by
+# .claude/skills/resolve-tracker-issue (tracker_issues.py joins each flagged
+# source to its `affects` surfaces). IDs are stable: never reuse a retired one.
+# ============================================================================
+watchlist:
+  sources:
+    # --- Tier 1: institutional ---------------------------------------------
+    T1-01:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2026/0356(COD) (HTML)"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0356(COD)"
+      document_id: OEIL-2026-0356
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        First thing to watch: the committee referral. When it appears, fill co_legislators.parliament above and drop the EP committees that have no role (T1-05 to T1-09). Entries under "Transparency" are meeting records written by members themselves: they are no proof of an appointment.
+    T1-02:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex Cellar — Commission proposal (CELEX 52026PC1100)"
+      url: "https://publications.europa.eu/resource/celex/52026PC1100"
+      document_id: COM-2026-1100
+      affects: [extracts/commission/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Machine-readable fallback for AWS-WAF-blocked EUR-Lex pages. Base text rarely changes; a corrigendum would show here.
+    T1-03:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex — Digital Fairness Act procedure history (HIS page)"
+      url: "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52026PC1100"
+      affects: [STATUS.md, TIMELINE.md]
+      notes: >-
+        EUR-Lex bot-blocks (202/WAF); fetch with ~/law-tracker/lib/fetch_blocked_doc.py.
+    T1-04:
+      tier: T1
+      kind: institutional
+      label: "Council register — ST 15798/2026 (proposal; future compromise texts)"
+      url: "https://data.consilium.europa.eu/doc/document/ST-15798-2026-INIT/en/pdf"
+      document_id: ST-15798-2026
+      affects: [extracts/council/, docs/provisions/, STATUS.md, TIMELINE.md, docs/institutional-positions.md, data/positions.csv]
+      notes: >-
+        HIGHEST PRIORITY once Council texts appear. LIMITE texts 404 on the live register: fall back to national-parliament records or press mirrors. A new ST version -> transcribe-council-extract skill, then cascade through provisions/positions. OUTAGE SIGNATURE: HTTP 500 + 0 bytes. Probe a control document (.../ST-9000-2025-INIT/en/pdf); if that fails too it is a host-side outage: wait and re-poll.
+    T1-05:
+      tier: T1
+      kind: institutional
+      label: "EP IMCO committee — latest documents on the Digital Fairness Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=IMCO"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        IMCO: internal market and consumer protection; lead committee on the linked file 2026/0357. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py IMCO --match-title '(?i)digital fairness|2026/0356'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-06:
+      tier: T1
+      kind: institutional
+      label: "EP LIBE committee — latest documents on the Digital Fairness Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=LIBE"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        LIBE: civil liberties; personal data. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py LIBE --match-title '(?i)digital fairness|2026/0356'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-07:
+      tier: T1
+      kind: institutional
+      label: "EP JURI committee — latest documents on the Digital Fairness Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=JURI"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        JURI: legal affairs; opinion committee on the linked file 2026/0357. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py JURI --match-title '(?i)digital fairness|2026/0356'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-08:
+      tier: T1
+      kind: institutional
+      label: "EP CULT committee — latest documents on the Digital Fairness Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=CULT"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        CULT: culture and media; influencers and games. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py CULT --match-title '(?i)digital fairness|2026/0356'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-09:
+      tier: T1
+      kind: institutional
+      label: "EP ITRE committee — latest documents on the Digital Fairness Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=ITRE"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        ITRE: industry and digital. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py ITRE --match-title '(?i)digital fairness|2026/0356'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-10:
+      tier: T1
+      kind: institutional
+      label: "Commission (DG JUST) — Digital Fairness Act page"
+      url: "https://commission.europa.eu/law/law-topic/consumer-protection-law/digital-fairness-act_en"
+      affects: [STATUS.md, TIMELINE.md, docs/commission-proposal.md]
+      notes: >-
+        Links to the proposal, the impact assessment and the Q&A.
+    T1-11:
+      tier: T1
+      kind: institutional
+      label: "EESC — opinion INT/1141 consumer package and Digital Fairness Act"
+      url: "https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/consumer-package-digital-fairness-act"
+      document_id: EESC-INT-1141
+      affects: [docs/advisory/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Mandatory opinion, rapporteur Oleg Roibu; plenary 3-4 March 2027.
+    T1-12:
+      tier: T1
+      kind: institutional
+      label: "EDPS — opinions (listing)"
+      url: "https://www.edps.europa.eu/data-protection/our-work/our-work-by-type/opinions_en"
+      affects: [docs/advisory/, STATUS.md, TIMELINE.md]
+      notes: >-
+        The proposal says the EDPS will be consulted. Listing page: only a title that names the Digital Fairness Act or 2026/0356 is a hit.
+    T1-13:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 22112 (BNC-fiches)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2222112%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        The BNC-fiche of 18 December 2026 (2026D68290) is on file; its Kamerstuk number is still to be added to data/documents.yaml. RSS query endpoint, newest first.
+    T1-14:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 21501-30 (Raad voor Concurrentievermogen)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2221501-30%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Annotated agendas, reports and written consultations of the Competitiveness Council.
+    T1-15:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — all publications with 'Digital Fairness Act'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22Digital%20Fairness%20Act%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text query. Many hits only mention the act in passing; open the document before filing it as relevant. Overlaps T1-13/T1-14: one issue per document.
+    T1-16:
+      tier: T1
+      kind: institutional
+      label: "OEIL — new CPC Regulation, procedure file 2026/0358(COD) (HTML)"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0358(COD)"
+      affects: [docs/instruments/related-instruments.md, docs/provisions/enforcement-and-remedies.md, docs/provisions/penalties.md]
+      notes: >-
+        Out of scope as a file. Only a step that changes the powers of the Commission or the 6% fine for this act is a hit.
+    # --- Tier 2: stakeholder / analysis -------------------------------------
+    T2-01:
+      tier: T2
+      kind: stakeholder
+      label: "BEUC — press releases"
+      url: "https://www.beuc.eu/press-releases"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        European consumer organisation. Its reaction to the final proposal is not on file yet.
+    T2-02:
+      tier: T2
+      kind: stakeholder
+      label: "EDRi — our work"
+      url: "https://edri.org/our-work/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Digital rights organisations; criticises the opt-out for addictive design.
+    T2-03:
+      tier: T2
+      kind: stakeholder
+      label: "Ecommerce Europe — news"
+      url: "https://ecommerce-europe.eu/news/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Online retail; joint reaction with EuroCommerce and Independent Retail Europe.
+    T2-04:
+      tier: T2
+      kind: stakeholder
+      label: "Video Games Europe — home page"
+      url: "https://www.videogameseurope.eu/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Games industry. The first reaction is on file through a secondary source only; replace it when their own statement is found.
+    T2-05:
+      tier: T2
+      kind: stakeholder
+      label: "ACM — publications"
+      url: "https://www.acm.nl/nl/publicaties"
+      affects: [docs/stakeholders.md, docs/member-state-positions.md]
+      notes: >-
+        Dutch consumer authority; main supervisor in the Netherlands.

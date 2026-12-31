@@ -1,0 +1,192 @@
+# Document register — the SINGLE source of truth for every official document on the file.
+# sources/README.md is its *rendered* table (edit this YAML, then mirror the table; never the table alone).
+#
+# Field reference:
+#   id            stable institutional id (COM-…, ST-…, WK-…, CM-…, OEIL-…, EESC-…)
+#   title         quoted descriptive title
+#   body          institution: Commission | Council | Parliament | EESC | CoR | <Member State> | …
+#   date          ISO YYYY-MM-DD
+#   limite        bool — true for Council LIMITE documents
+#   url           authoritative URL (also: celex)
+#   mirror        public copy when the authoritative URL is restricted (LIMITE)
+#   register      Council register reference
+#   national_parliament  national-parliament record hosting a LIMITE text
+#   local / local_cover / local_annex / local_init / local_add1…  committed file path(s)
+#   access        omit = fully public; else cite-only | screenshot-only | not-public |
+#                 public-released | public-via-register | public-via-journalist | public-via-national-parliament
+#   lead_source   (`>-` block, optional) credit the lead that surfaced the document when it reached the
+#                 repo via something other than its own institutional feed (e.g. a T3 Bluesky tip): who/what
+#                 flagged it, the watchlist code, the tip URL + date, one clause on why it counts as the lead
+#   leading_service / mandatory_consultees / notes   prose context (notes is a `>-` block)
+
+documents:
+  - id: COM-2026-1100
+    title: "Digital Fairness Act — proposal for a Regulation on promoting fair business-to-consumer commercial practices"
+    body: Commission
+    date: 2026-11-11
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1100
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1100
+    leading_service: "DG JUST; Commissioner Michael McGrath."
+    mandatory_consultees: European Economic and Social Committee
+    local: sources/commission/COM-2026-1100_proposal_2026-11-11.pdf
+    notes: >-
+      The proposal this repo tracks. 40 articles in five Chapters, 125 recitals; legal basis Art 114 TFEU; repeals Directive 2005/29/EC.
+  - id: COM-2026-1100-ANNEXES
+    title: "Annexes 1 and 2 to the proposal"
+    body: Commission
+    date: 2026-11-11
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1100
+    local: sources/commission/COM-2026-1100_annexes-1-2_2026-11-11.pdf
+    notes: >-
+      Practices that are always unfair (I) and correlation table (II).
+  - id: SWD-2026-1100
+    title: "Subsidiarity grid"
+    body: Commission
+    date: 2026-11-11
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026SC1100
+    local: sources/commission/SWD-2026-1100_subsidiarity-grid_2026-11-11.pdf
+  - id: SWD-2026-1101
+    title: "Impact assessment"
+    body: Commission
+    date: 2026-11-11
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026SC1101
+    local: sources/commission/SWD-2026-1101_impact-assessment_2026-11-11.pdf
+    notes: >-
+      Registered, not analysed.
+  - id: SWD-2026-1102
+    title: "Summary of the impact assessment"
+    body: Commission
+    date: 2026-11-11
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026SC1102
+    local: sources/commission/SWD-2026-1102_impact-assessment-summary_2026-11-11.pdf
+  - id: QANDA-26-2408
+    title: "Questions and answers on the Digital Fairness Act"
+    body: Commission
+    date: 2026-11-11
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2408
+    access: cite-only
+  - id: ST-15798-2026
+    title: "Transmission of COM(2026) 1100 to the Council"
+    body: Council
+    date: 2026-11-12
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-15798-2026-INIT/en/pdf
+    local: sources/council/ST-15798-2026_proposal_2026-11-12.pdf
+    notes: >-
+      CONSOM 325, COMPET 1357, MI 1183. Addenda ADD 1 to ADD 5 carry the accompanying documents.
+  - id: CM-5187-2026
+    title: "Consultation of the European Economic and Social Committee"
+    body: Council
+    date: 2026-11-23
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/CM-5187-2026-INIT/en/pdf
+    local: sources/council/CM-5187-2026_consultation-eesc_2026-11-23.pdf
+  - id: CM-5102-2026
+    title: "Notice of meeting — Working Party on Consumer Protection and Information, 7 December 2026"
+    body: Council
+    date: 2026-11-25
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/CM-5102-2026-INIT/en/pdf
+    local: sources/council/CM-5102-2026_notice-of-meeting_2026-11-25.pdf
+    notes: >-
+      Presentation of the proposal and impact assessment, first exchange of views. No outcome published.
+  - id: OEIL-2026-0356
+    title: "Procedure file 2026/0356(COD)"
+    body: Parliament
+    date: 2026-11-11
+    limite: false
+    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0356(COD)
+    access: cite-only
+    notes: >-
+      Checked 31 December 2026: preparatory phase, referral pending.
+  - id: EESC-INT-1132
+    title: "Exploratory opinion on the Digital Fairness Act, before the proposal"
+    body: EESC
+    date: 2026-10-21
+    limite: false
+    url: https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/digital-fairness-act
+    access: cite-only
+    notes: >-
+      Requested by the Irish Presidency; rapporteur Oleg Roibu.
+  - id: EESC-INT-1141
+    title: "Opinion on the consumer package and the Digital Fairness Act — in preparation; plenary 3–4 March 2027"
+    body: EESC
+    date: 2027-03-04
+    limite: false
+    url: https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/consumer-package-digital-fairness-act
+    access: cite-only
+    notes: >-
+      Mandatory opinion; rapporteur Oleg Roibu. The date is the planned plenary session.
+  - id: NL-NONPAPER-2025-11-12
+    title: "Netherlands — non-paper on the Digital Fairness Act"
+    body: Netherlands
+    date: 2025-11-12
+    limite: false
+    url: https://www.rijksoverheid.nl/documenten/rapporten/2025/11/12/non-paper-digital-fairness-act
+    local: sources/member-states/NL-NONPAPER-2025-11-12_digital-fairness-act_2025-11-12.pdf
+    notes: >-
+      Date of publication on rijksoverheid.nl; the government assessment dates the paper October 2025.
+  - id: WK-17183-2026
+    title: "Joint statement by Denmark, Portugal and Spain on the upcoming Digital Fairness Act"
+    body: Council
+    date: 2026-11-05
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-17183-2026-INIT/en/pdf
+    local: sources/member-states/WK-17183-2026_joint-statement-dk-es-pt_2026-11-05.pdf
+    access: public-via-register
+    notes: >-
+      Marked LIMITE; downloadable from the public Council register. Dates from before the proposal.
+  - id: NL-KST-21501-31-853
+    title: "Netherlands — annotated agenda of the informal consumer ministers meeting of 20 November 2026 (Dutch)"
+    body: Netherlands
+    date: 2026-11-11
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-1283193.html
+    local: sources/member-states/NL-KST-21501-31-853_annotated-agenda-informal-meeting_2026-11-11.pdf
+  - id: NL-BNC-2026D68290
+    title: "Netherlands — BNC-fiche on the Digital Fairness Act (Dutch)"
+    body: Netherlands
+    date: 2026-12-18
+    limite: false
+    url: https://www.tweedekamer.nl/downloads/document?id=2026D68290
+    local: sources/member-states/NL-BNC-2026D68290_bnc-fiche-digital-fairness-act_2026-12-18.docx
+    notes: >-
+      Government assessment, "Fiche 2". The Kamerstuk number is not known yet; 2026D68290 is the document number of the Tweede Kamer.
+  - id: NL-NOTA-2026D68291
+    title: "Netherlands — decision note with the BNC-fiche (Dutch)"
+    body: Netherlands
+    date: 2026-12-18
+    limite: false
+    url: https://www.tweedekamer.nl/downloads/document?id=2026D68291
+    local: sources/member-states/NL-NOTA-2026D68291_decision-note-bnc-fiche_2026-12-18.pdf
+  - id: ECOM-2026-11-12
+    title: "Joint statement of Ecommerce Europe, EuroCommerce and Independent Retail Europe"
+    body: ECOM
+    date: 2026-11-12
+    limite: false
+    url: https://ecommerce-europe.eu/press-item/digital-fairness-act-retailers-call-for-effective-enforcement-and-proportionate-rules/
+    access: cite-only
+  - id: BEUC-X-2025-110
+    title: "BEUC position paper \"Towards the Digital Fairness Act\""
+    body: BEUC
+    date: 2025-12-02
+    limite: false
+    url: https://www.beuc.eu/sites/default/files/publications/BEUC-X-2025-110_Towards_the_Digital_Fairness_Act.pdf
+    access: cite-only
+    notes: >-
+      Dates from before the proposal.
+  - id: EDRI-2026-12
+    title: "EDRi analysis of the proposal"
+    body: EDRI
+    date: 2026-12-10
+    limite: false
+    url: https://edri.org/our-work/the-eu-promises-digital-fairness-but-still-wants-users-to-do-the-work/
+    access: cite-only
+    notes: >-
+      Guest article for Tech Policy Press, republished by EDRi; date as printed on the page.
