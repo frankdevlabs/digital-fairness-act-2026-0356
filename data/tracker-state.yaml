@@ -5,7 +5,7 @@
 # same T1-*/T2-*/T3-* codes. STATUS.md's "As of" date = this file's `last_run`.
 #
 # Baseline established 2026-12-31T14:07:22Z — no issues opened on first run.
-last_run: 2026-12-31T21:08:57Z
+last_run: 2027-01-01T21:07:13Z
 sources:
   T1-01:
     seen_refs:
@@ -25,31 +25,31 @@ sources:
       - "transparency:ARIAS-ECHEVERRIA:2026-12-02"
       - "transparency:NOVE-VASCONCELOS:2026-12-01"
       - "transparency:DAVID:2026-11-17"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-02:
     last_seen_hash: "sha256:9af9b1bc414b9221192ca2beb6c9b91be38acbafc34399990daa6b2a1cb9a4f6"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-03:
     last_seen_hash: "sha256:c7c22a04046c18dd2eb029d6187b2bc75b1237d953ba397a0e68510a5cd594bd"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-04:
     last_seen_hash: "sha256:f7814e7f4dd694284c110d8f51488eaa947a8c5222b7935bad3890ea8e403f16"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-05:
     seen_refs: []
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-06:
     seen_refs: []
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-07:
     seen_refs: []
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-08:
     seen_refs: []
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-09:
     seen_refs: []
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-10:
     seen_refs:
       - "doc:0575d59f:proposal-digital-fairness-act"
@@ -68,7 +68,7 @@ sources:
       - "link:behavioural-study-unfair-commercial-practices-op-606365bc"
       - "link:public-opinion-survey-statistics"
       - "link:eusurvey-feedback-randux"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-11:
     seen_refs:
       - "opinion:consumer-package-digital-fairness-act:INT-1141"
@@ -76,7 +76,7 @@ sources:
       - "related:commercial-determinants-health"
       - "related:proposal-regulation-digital-networks-act"
       - "news:digital-fairness-act-should-protect-consumers-and-give-businesses-one"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-12:
     seen_refs:
       - "opinion:44/2026"
@@ -84,7 +84,7 @@ sources:
       - "opinion:42/2026"
       - "opinion:41/2026"
       - "opinion:40/2026"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-13:
     seen_refs:
       - "blg-1267311"
@@ -237,7 +237,7 @@ sources:
       - "kst-27858-774"
       - "kst-32011-139"
       - "kst-37020-IV-16"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-14:
     seen_refs:
       - "blg-1185779"
@@ -390,7 +390,7 @@ sources:
       - "kst-21501-30-D"
       - "kst-21501-30-E"
       - "kst-32637-780"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-15:
     seen_refs:
       - "ah-tk-20242025-261"
@@ -536,7 +536,7 @@ sources:
       - "nds-tk-2026D16989"
       - "nds-tk-2026D44692"
       - "nds-tk-2026D47254"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T1-16:
     seen_refs:
       - "stage:committee-referral-announced-in-parliament-1st-reading"
@@ -548,7 +548,7 @@ sources:
       - "committee:TRAN-opinion"
       - "committee:JURI-opinion"
       - "committee:BUDG-no-opinion"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T2-01:
     seen_refs:
       - "commissions-record-fine-tiktok-addictive-design-sends"
@@ -558,7 +558,7 @@ sources:
       - "new-eu-merger-guidelines-are-not-free-pass-market-conc"
       - "meta-fails-effectively-tackle-scams-eu-commission-conf"
       - "consumer-groups-ask-allianz-address-misleading-green-c"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T2-02:
     seen_refs:
       - "a-risky-bet-on-ai-why-cada-wont-deliver-digi"
@@ -573,7 +573,7 @@ sources:
       - "new-report-documents-authoritarian-use-of-te"
       - "eu-transforms-frontex-into-a-high-tech-depor"
       - "one-year-later-digital-omnibus-broad-coaliti"
-    last_seen_at: 2026-12-31T21:08:57Z
+    last_seen_at: 2027-01-01T21:07:13Z
   T2-03:
     seen_refs:
       - "fairness-enforcement-and-a-level-playing-field"
@@ -586,7 +586,9 @@ sources:
       - "ecommerce-europe-supports-eu-centralised-consumer-law-enforcement"
       - "political-and-technical-progress-on-the-digital-euro"
       - "e-commerce-at-the-heart-of-discussions-international-product-safety"
-    last_seen_at: 2026-12-31T21:08:57Z
+      - "ecommerce-europe-spoke-at-imco-hearing-on-the-future-european-product-act"
+      - "e-commerce-at-the-heart-of-discussions-at-the-international-product-safety-week-2026"
+    last_seen_at: 2027-01-01T21:07:13Z
   T2-04:
     seen_refs:
       - "new-EU-state-aid-rules-will-apply-to-Europes-video-games-industry"
@@ -602,10 +604,13 @@ sources:
       - "responsible-gameplay-in-your-country"
       - "account-bans-in-online-video-games-10-questions-answered"
       - "microsoft-nintendo-and-sony-interactive-entertainment-update-their-shared-commit"
-    last_seen_at: 2026-12-31T21:08:57Z
+      - "video-games-europe-joins-cross-sector-call-for-clearer-and-more-workable-edpb-guidance-on-anonymisation"
+    last_seen_at: 2027-01-01T21:07:13Z
   T2-05:
     seen_refs:
       - "hagaziekenhuis-fundis-en-ezz-mogen-een-gezamenlijke-onderneming"
       - "wittebrug-lease-wil-tl-beheer-overnemen-concentratiemelding"
       - "craft-capital-mag-j-club-overnemen-eindmededeling"
-    last_seen_at: 2026-12-31T21:08:57Z
+      - "openbare-stukken-naar-aanleiding-van-woo-en-informatieverzoeken"
+      - "marktonderzoeken"
+    last_seen_at: 2027-01-01T21:07:13Z
